@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heritique — A Taste of Mekong Memories</title>
+  <meta name="description" content="Heritique brings the timeless cakes of Vietnam's Mekong Delta to a new generation. Taste the soul of Mekong heritage.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+      <span class="preloader-logo">Heritique</span>
+      <div class="preloader-bar"><div class="preloader-progress"></div></div>
+    </div>
+  </div>
+
+  <!-- Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- Navigation -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#home" class="nav-logo">Heritique</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#products" class="nav-link">Products</a></li>
+        <li><a href="#stories" class="nav-link">Stories</a></li>
+        <li><a href="#order" class="nav-link" data-open-order>Order</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <a href="#order" class="nav-cta magnetic" data-open-order>Order Now</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#home" class="mobile-link">Home</a></li>
+      <li><a href="#about" class="mobile-link">About</a></li>
+      <li><a href="#products" class="mobile-link">Products</a></li>
+      <li><a href="#stories" class="mobile-link">Stories</a></li>
+      <li><a href="#order" class="mobile-link" data-open-order>Order</a></li>
+      <li><a href="#contact" class="mobile-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <main>
+
+    <!-- ═══ HERO ═══ -->
+    <section class="hero" id="home">
+      <div class="hero-bg">
+        <img src="homepage.jpg" alt="Heritique gift box on a Mekong river dock at golden hour" class="hero-img">
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="hero-content container">
+        <p class="hero-tag reveal-up">taste the soul of mekong heritage</p>
+        <h1 class="hero-title reveal-up">
+          <span class="line">A Taste of</span>
+          <span class="line accent">Mekong Memories</span>
+        </h1>
+        <a href="#order" class="btn btn-primary magnetic reveal-up" data-open-order>
+          <span>Order the Memory</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="hero-scroll">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ═══ ABOUT ═══ -->
+    <section class="about section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-visual">
+            <div class="about-img-wrap parallax-wrap">
+              <img src="gdgdg.jpg" alt="Mekong Delta sunrise over rice fields" class="about-img parallax-img" data-speed="0.15">
+            </div>
+            <div class="about-accent-img">
+              <img src="hehee.webp" alt="Traditional palm sugar making">
+            </div>
+          </div>
+          <div class="about-text">
+            <span class="section-label reveal-up">About Us</span>
+            <h2 class="section-title reveal-up">What is <em>Heritique</em>?</h2>
+            <div class="about-body reveal-up">
+              <p>Heritique is a brand inspired by the culinary heritage of Vietnam's Mekong Delta, where traditional cakes are reimagined for a new generation.</p>
+              <p>We blend the nostalgic flavors of the Mekong with a modern lifestyle, creating cake boxes that are both culturally meaningful and suitable for gifting or everyday enjoyment.</p>
+              <p class="about-highlight">Each product is more than just food — it is a story of people, place, and traditions preserved and reinterpreted over time.</p>
+            </div>
+            <div class="about-stats reveal-up">
+              <div class="stat">
+                <span class="stat-num" data-count="100">0</span><span class="stat-suffix">%</span>
+                <span class="stat-label">Handcrafted</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num" data-count="13">0</span><span class="stat-suffix">+</span>
+                <span class="stat-label">Provinces</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num" data-count="3">0</span><span class="stat-suffix">Gens</span>
+                <span class="stat-label">Of Heritage</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ MARQUEE ═══ -->
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>From our homeland to your heart</span>
+        <span class="dot">✦</span>
+        <span>Mekong Delta Heritage</span>
+        <span class="dot">✦</span>
+        <span>Traditional Cakes Reimagined</span>
+        <span class="dot">✦</span>
+        <span>From our homeland to your heart</span>
+        <span class="dot">✦</span>
+        <span>Mekong Delta Heritage</span>
+        <span class="dot">✦</span>
+        <span>Traditional Cakes Reimagined</span>
+        <span class="dot">✦</span>
+      </div>
+    </div>
+
+    <!-- ═══ PRODUCTS ═══ -->
+    <section class="products section" id="products">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-label reveal-up">Our Collection</span>
+          <h2 class="section-title reveal-up">Crafted with <em>Heritage</em></h2>
+        </div>
+        <div class="products-grid">
+          <article class="product-card reveal-up">
+            <div class="product-image placeholder">
+              <div class="placeholder-inner">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Product image coming soon</span>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Ready-to-Eat Box</h3>
+              <p class="product-desc">A taste of the Mekong, carefully packed in a box made for sharing warm, simple moments. More than food, it's a little piece of home you can open and enjoy right away.</p>
+              <button class="product-order-btn magnetic" type="button" data-order-product="Ready-to-Eat Box">Choose this box</button>
+            </div>
+          </article>
+          <article class="product-card reveal-up">
+            <div class="product-image placeholder">
+              <div class="placeholder-inner">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Product image coming soon</span>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">DIY Kit</h3>
+              <p class="product-desc">An interactive way to reconnect with traditional Mekong flavors through your own cooking experience. Every step brings you closer to the slow, comforting rhythm of home.</p>
+              <button class="product-order-btn magnetic" type="button" data-order-product="DIY Kit">Choose this kit</button>
+            </div>
+          </article>
+        </div>
+        <div class="ingredients-banner reveal-up">
+          <img src="huhi.jpg" alt="Traditional Mekong ingredients — palm sugar, rice flour, coconut">
+          <div class="ingredients-overlay">
+            <p>Every ingredient tells a story of the Mekong</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ HERITAGE STORIES ═══ -->
+    <section class="stories section" id="stories">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-label reveal-up">Heritage Story</span>
+          <h2 class="section-title reveal-up">Stories Woven in <em>Time</em></h2>
+        </div>
+
+        <!-- Story 1 -->
+        <article class="story-block">
+          <div class="story-visual reveal-left">
+            <div class="story-img-main parallax-wrap">
+              <img src="gsgdsgsfe.webp" alt="Generations sharing traditional cake making" class="parallax-img" data-speed="0.1">
+            </div>
+            <div class="story-img-secondary">
+              <img src="images.jpg" alt="Family making traditional Mekong cakes together">
+            </div>
+          </div>
+          <div class="story-content reveal-right">
+            <span class="story-num">01</span>
+            <h3 class="story-title">A Story Passed Down Through Generations</h3>
+            <div class="story-text">
+              <p>In the Mekong Delta, traditional cakes were never created in factories — they were born in family kitchens. After a day's work in the fields, mothers and grandmothers would gather to grind rice, grate fresh coconut, and prepare homemade cakes to share with their loved ones.</p>
+              <p>As more cakes were made than a family could enjoy, they found their way to local markets, where they were exchanged, sold, and shared within the community. Over time, these humble treats became beloved local specialties, preserving the flavors, stories, and traditions of the Mekong for generations.</p>
+              <p class="story-closing">Today, Heritique continues that journey by bringing these timeless cakes from the heart of the Mekong to a new generation.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Story 2 -->
+        <article class="story-block reverse">
+          <div class="story-visual reveal-right">
+            <div class="story-img-main parallax-wrap">
+              <img src="can-bep-mien-tay-xua-1-5631.jpg" alt="Traditional Mekong backyard kitchen" class="parallax-img" data-speed="0.1">
+            </div>
+            <div class="story-img-secondary">
+              <img src="hihi.webp" alt="Traditional stone mill grinding rice flour">
+            </div>
+          </div>
+          <div class="story-content reveal-left">
+            <span class="story-num">02</span>
+            <h3 class="story-title">Echoes of the Backyard Kitchen</h3>
+            <div class="story-text">
+              <p>Some foods are remembered because they taste good. But there are also foods that are remembered because they hold an entire childhood.</p>
+              <p>Rainy afternoons by a small backyard kitchen, where smoke from the stove blends with the scent of banana leaves. The sound of a stone mill grinding rice flour, freshly grated coconut, and parents busily preparing a new batch of cakes.</p>
+              <p>A warm bag of cakes father brings home after work, a cool glass of grass jelly bought by Aunt Hai, and evenings when the whole family gathers around a tray of traditional Mekong cakes.</p>
+              <p>Then one day, leaving the Mekong Delta behind, in the middle of a crowded city, just one familiar taste is enough to make the heart sink gently. Not only because you miss the cakes, but because you miss the people you once shared them with.</p>
+              <p class="story-closing">Heritique does not simply send out traditional cakes. We deliver a piece of hometown memory — so that every time you open the box, home feels just a little closer.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Family moment -->
+        <div class="story-moment reveal-up">
+          <img src="huhu.webp" alt="Family laughing while wrapping traditional cakes">
+          <blockquote class="story-quote">
+            <p>"Not only because you miss the cakes, but because you miss the people you once shared them with."</p>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══ ORDER ═══ -->
+    <aside class="order order-modal" id="order" aria-hidden="true" aria-modal="true" role="dialog" aria-labelledby="orderTitle">
+      <button class="order-backdrop" type="button" aria-label="Close order form" data-close-order></button>
+      <div class="container order-dialog">
+        <button class="order-close magnetic" type="button" aria-label="Close order form" data-close-order>×</button>
+        <div class="order-header">
+          <div>
+            <span class="section-label">Place Your Order</span>
+            <h2 class="section-title" id="orderTitle">Wrap a <em>Mekong Memory</em></h2>
+          </div>
+          <p class="order-intro">A soft frontend-only ordering experience for Heritique. Choose your box, leave your contact, and preview the request before connecting it to a real database later.</p>
+        </div>
+
+        <div class="order-grid">
+          <div class="order-visual">
+            <div class="order-visual-img parallax-wrap">
+              <img src="kkk.webp" alt="Traditional Mekong cakes in a warm gifting setup" class="parallax-img" data-speed="0.08">
+            </div>
+            <div class="order-note-card">
+              <span>Order flow</span>
+              <p>Choose box → Add details → Send request</p>
+            </div>
+          </div>
+
+          <form class="order-card" id="orderForm">
+            <div class="order-step">
+              <span class="order-step-num">01</span>
+              <div>
+                <h3>Select your box</h3>
+                <p>Pick the experience you want to bring home.</p>
+              </div>
+            </div>
+
+            <div class="order-options" role="radiogroup" aria-label="Choose product">
+              <label class="order-option active">
+                <input type="radio" name="product" value="Ready-to-Eat Box" data-price="189000" checked>
+                <span class="option-content">
+                  <span class="option-title">Ready-to-Eat Box</span>
+                  <span class="option-desc">For gifting, sharing, or enjoying right away.</span>
+                </span>
+                <span class="option-price">189K</span>
+              </label>
+
+              <label class="order-option">
+                <input type="radio" name="product" value="DIY Kit" data-price="249000">
+                <span class="option-content">
+                  <span class="option-title">DIY Kit</span>
+                  <span class="option-desc">For a slower, hands-on heritage experience.</span>
+                </span>
+                <span class="option-price">249K</span>
+              </label>
+            </div>
+
+            <div class="order-fields two-col">
+              <label class="field-group">
+                <span>Quantity</span>
+                <input type="number" name="quantity" id="orderQuantity" value="1" min="1" max="20">
+              </label>
+              <label class="field-group">
+                <span>Delivery time</span>
+                <select name="delivery" id="orderDelivery">
+                  <option value="As soon as possible">As soon as possible</option>
+                  <option value="This weekend">This weekend</option>
+                  <option value="Gift date">Gift date</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="order-fields two-col">
+              <label class="field-group">
+                <span>Your name</span>
+                <input type="text" name="name" placeholder="Your name">
+              </label>
+              <label class="field-group">
+                <span>Phone / Zalo</span>
+                <input type="tel" name="phone" placeholder="+84 xxx xxx xxx">
+              </label>
+            </div>
+
+            <label class="field-group">
+              <span>Delivery address</span>
+              <input type="text" name="address" placeholder="Street, district, city">
+            </label>
+
+            <label class="field-group">
+              <span>Message / custom note</span>
+              <textarea name="note" rows="4" placeholder="Tell us if this is a gift, a special date, or a custom request."></textarea>
+            </label>
+
+            <div class="order-summary">
+              <div>
+                <span>Selected</span>
+                <strong id="summaryProduct">Ready-to-Eat Box × 1</strong>
+              </div>
+              <div>
+                <span>Estimated total</span>
+                <strong id="summaryTotal">189,000 VND</strong>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-lg magnetic order-submit" type="submit">
+              <span>Preview Order</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <p class="order-status" id="orderStatus" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ═══ CONTACT ═══ -->
+    <section class="contact section" id="contact">
+      <div class="contact-bg">
+        <img src="huhu.jpg" alt="Mekong Delta landscape at sunrise" class="contact-bg-img">
+        <div class="contact-bg-overlay"></div>
+      </div>
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-text reveal-up">
+            <span class="section-label">Get in Touch</span>
+            <h2 class="section-title">Bring Home a <em>Memory</em></h2>
+            <p>If you have any questions, custom orders, or collaboration ideas, feel free to reach out. We're always happy to connect.</p>
+            <a href="#order" class="btn btn-primary btn-lg magnetic reveal-up" data-open-order>
+              <span>Start an Order</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+          <div class="contact-info reveal-up">
+            <div class="contact-card">
+              <h3>Contact Us</h3>
+              <ul class="contact-list">
+                <li>
+                  <span class="contact-icon">✉</span>
+                  <div>
+                    <strong>Email</strong>
+                    <a href="mailto:xxx@gmail.com">xxx@gmail.com</a>
+                  </div>
+                </li>
+                <li>
+                  <span class="contact-icon">☎</span>
+                  <div>
+                    <strong>Phone / Zalo</strong>
+                    <a href="tel:+84">+84 xxx xxx xxx</a>
+                  </div>
+                </li>
+                <li>
+                  <span class="contact-icon">◎</span>
+                  <div>
+                    <strong>Instagram / TikTok</strong>
+                    <a href="https://instagram.com/heritique" target="_blank" rel="noopener">@heritique</a>
+                  </div>
+                </li>
+                <li>
+                  <span class="contact-icon">◈</span>
+                  <div>
+                    <strong>Shopee / Website</strong>
+                    <a href="#">Coming soon</a>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#home" class="footer-logo">Heritique</a>
+      <p class="footer-tagline">from our homeland to your heart</p>
+      <p class="footer-copy">&copy; 2026 Heritique. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
