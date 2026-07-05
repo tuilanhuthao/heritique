@@ -192,6 +192,7 @@ document.querySelectorAll('.mobile-link').forEach((link) => {
 
 // ─── Order Modal ───
 const orderModal = document.getElementById('order');
+const orderDialog = orderModal?.querySelector('.order-dialog');
 const openOrderButtons = document.querySelectorAll('[data-open-order]');
 const closeOrderButtons = document.querySelectorAll('[data-close-order]');
 
@@ -309,19 +310,88 @@ const orderQuantity = document.getElementById('orderQuantity');
 const summaryProduct = document.getElementById('summaryProduct');
 const summaryTotal = document.getElementById('summaryTotal');
 const orderStatus = document.getElementById('orderStatus');
+const orderPreview = document.getElementById('orderPreview');
+const previewProduct = document.getElementById('previewProduct');
+const previewTotal = document.getElementById('previewTotal');
+const previewDelivery = document.getElementById('previewDelivery');
+const previewName = document.getElementById('previewName');
+const previewPhone = document.getElementById('previewPhone');
+const previewAddress = document.getElementById('previewAddress');
+const previewNote = document.getElementById('previewNote');
 
 function formatVND(value) {
   return new Intl.NumberFormat('vi-VN').format(value) + ' VND';
 }
 
-function updateOrderSummary() {
-  if (!orderForm) return;
+function getSelectedPricing(selected) {
+  const min = parseInt(selected?.dataset.priceMin || selected?.dataset.price || '0', 10) || 0;
+  const max = parseInt(selected?.dataset.priceMax || selected?.dataset.priceMin || selected?.dataset.price || '0', 10) || min;
+
+  return { min, max };
+}
+
+function formatPriceRange(min, max, quantity = 1) {
+  const totalMin = min * quantity;
+  const totalMax = max * quantity;
+
+  if (totalMin === totalMax) {
+    return formatVND(totalMin);
+  }
+
+  return `${formatVND(totalMin)} – ${formatVND(totalMax)}`;
+}
+
+function getOrderValues() {
+  if (!orderForm) return null;
+
   const selected = orderForm.querySelector('input[name="product"]:checked');
   const quantity = Math.max(1, parseInt(orderQuantity.value, 10) || 1);
-  const price = parseInt(selected.dataset.price, 10) || 0;
+  const { min, max } = getSelectedPricing(selected);
+  const formData = new FormData(orderForm);
 
-  summaryProduct.textContent = `${selected.value} × ${quantity}`;
-  summaryTotal.textContent = formatVND(price * quantity);
+  return {
+    product: selected?.value || 'Heritage Box (Standard)',
+    quantity,
+    total: formatPriceRange(min, max, quantity),
+    delivery: formData.get('delivery') || 'As soon as possible',
+    name: (formData.get('name') || '').trim(),
+    phone: (formData.get('phone') || '').trim(),
+    address: (formData.get('address') || '').trim(),
+    note: (formData.get('note') || '').trim(),
+  };
+}
+
+function updateOrderSummary() {
+  if (!orderForm) return;
+  const values = getOrderValues();
+  if (!values) return;
+
+  summaryProduct.textContent = `${values.product} × ${values.quantity}`;
+  summaryTotal.textContent = values.total;
+}
+
+function fillOrderPreview() {
+  const values = getOrderValues();
+  if (!values || !orderPreview) return;
+  const fallback = 'Not provided';
+
+  previewProduct.textContent = `${values.product} × ${values.quantity}`;
+  previewTotal.textContent = values.total;
+  previewDelivery.textContent = values.delivery;
+  previewName.textContent = values.name || fallback;
+  previewPhone.textContent = values.phone || fallback;
+  previewAddress.textContent = values.address || fallback;
+  previewNote.textContent = values.note || fallback;
+
+  orderPreview.hidden = false;
+  orderStatus.textContent = 'Order preview is ready. Please review your selected box and contact details below.';
+
+  gsap.fromTo(orderPreview,
+    { opacity: 0, y: 12 },
+    { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }
+  );
+
+  orderPreview.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 orderOptions.forEach((option) => {
@@ -330,31 +400,57 @@ orderOptions.forEach((option) => {
     option.classList.add('active');
     const radio = option.querySelector('input[type="radio"]');
     if (radio) radio.checked = true;
+    if (orderPreview) orderPreview.hidden = true;
+    if (orderStatus) orderStatus.textContent = '';
     updateOrderSummary();
   });
 });
 
 if (orderQuantity) {
-  orderQuantity.addEventListener('input', updateOrderSummary);
+  orderQuantity.addEventListener('input', () => {
+    updateOrderSummary();
+    if (orderPreview) orderPreview.hidden = true;
+    if (orderStatus) orderStatus.textContent = '';
+  });
 }
 
 document.querySelectorAll('[data-order-product]').forEach((button) => {
   button.addEventListener('click', () => {
     const productName = button.dataset.orderProduct;
-    const targetRadio = orderForm?.querySelector(`input[value="${productName}"]`);
+    const targetRadio = Array.from(orderForm?.querySelectorAll('input[name="product"]') || [])
+      .find((radio) => radio.value === productName);
+
     if (targetRadio) {
       targetRadio.checked = true;
       targetRadio.closest('.order-option')?.click();
     }
+
     openOrderModal();
   });
 });
 
+if (orderModal && orderDialog) {
+  orderModal.addEventListener('wheel', (e) => {
+    if (!orderModal.classList.contains('open')) return;
+
+    e.preventDefault();
+    orderDialog.scrollTop += e.deltaY;
+  }, { passive: false });
+}
+
 if (orderForm) {
+  orderForm.addEventListener('input', (e) => {
+    if (e.target.matches('input, textarea, select')) {
+      updateOrderSummary();
+      if (orderPreview) orderPreview.hidden = true;
+      if (orderStatus) orderStatus.textContent = '';
+    }
+  });
+
   orderForm.addEventListener('submit', (e) => {
     e.preventDefault();
     updateOrderSummary();
-    orderStatus.textContent = 'Order preview is ready. Connect this form to your database or checkout flow when backend is available.';
+    fillOrderPreview();
     gsap.fromTo(orderStatus, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' });
   });
 
